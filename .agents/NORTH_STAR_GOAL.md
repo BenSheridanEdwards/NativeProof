@@ -139,6 +139,26 @@ it("should be able to log in", async () => {
    useLoggedOutUserFixture();
    ```
 
+## The second run matters
+
+A mobile team should be able to repeat a real journey after the app changes
+without asking the author to fix the setup. Start with the existing sample
+and the published onboarding path on one supported platform.
+
+1. In a clean consumer project, record the package version, platform, setup
+   time, manual edits and first successful assertion. If a device is missing,
+   report that lane as unverified. A generated file alone proves only setup.
+2. Change the expected result deliberately. Confirm the test fails for the
+   right reason, restore it and rerun. Save a minimal, redacted transcript.
+   Repeat on the other platform before making a cross-platform claim.
+3. In voluntary feedback, count teams that run the journey on a second build
+   within 14 days out of teams with a first run. Record help needed and the
+   next decision. If setup stalls, fix the first blocker. If teams return,
+   look for recurring requests for managed onboarding or maintenance.
+
+Keep device control in the existing config. Preserve the standalone workflow.
+Treat a paid service as a hypothesis until a team asks for ongoing help.
+
 ## Current Direction
 
 Make `nativeproof-init --ios|--android` produce a minimal, readable, working project where all
